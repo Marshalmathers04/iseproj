@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.virtualbank.controllers.MainController">
-   <children>
-      <Label text="Welcome to Virtual Bank for Kids!" styleClass="title-label"/>
-   </children>
-</VBox>
