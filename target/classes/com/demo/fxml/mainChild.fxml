@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="root-pane" stylesheets="@../css/mainChild.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.demo.controller.MainChildController">
+
+    <!-- ═══════════════════════════════════════════════════════
+         TOP NAV BAR
+    ════════════════════════════════════════════════════════ -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="1.0" styleClass="nav-bar">
+            <padding><Insets bottom="13" left="24" right="24" top="13" /></padding>
+
+            <!-- Left: Avatar + Child Name -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <StackPane styleClass="avatar-circle">
+                    <Label styleClass="avatar-emoji" text="😊" />
+                </StackPane>
+                <VBox alignment="CENTER_LEFT" spacing="1">
+                    <Label fx:id="childNameLabel" styleClass="nav-child-name" text="Hi! 👋" />
+                    <Label styleClass="nav-child-subtitle" text="Keep up the great work!" />
+                </VBox>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <!-- Navigation replaced by tabs -->
+
+            <!-- Right: Coin Balance & Log out -->
+            <HBox alignment="CENTER" spacing="5.0">
+                <HBox alignment="CENTER" spacing="8" styleClass="balance-pill">
+                    <Label styleClass="coin-icon" text="C" />
+                    <VBox alignment="CENTER_LEFT" spacing="0">
+                        <Label styleClass="balance-label" text="Balance" />
+                        <Label fx:id="balanceAmount" styleClass="balance-amount" text="320 Coins" />
+                    </VBox>
+                </HBox>
+            <HBox alignment="CENTER" spacing="8" styleClass="balance-pill">
+               <children>
+                  <Label styleClass="coin-icon" text="L" />
+                  <VBox alignment="CENTER_LEFT" spacing="0">
+                     <children>
+                        <Label styleClass="balance-label" text="LoanBalance" />
+                        <Label fx:id="LoanBalance" prefWidth="69.0" styleClass="balance-amount" text="100 Coins" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+                
+                <Separator orientation="VERTICAL" styleClass="nav-separator" />
+                <Button onAction="#handleLogout" styleClass="nav-link-logout" text="🗒  Log Out" />
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MAIN CONTENT
+    ════════════════════════════════════════════════════════ -->
+    <center>
+        <TabPane fx:id="mainTabPane" styleClass="main-tab-pane" tabClosingPolicy="UNAVAILABLE">
+            
+            <!-- DASHBOARD TAB -->
+            <Tab text="🏠 Dashboard">
+                <ScrollPane fitToWidth="true" styleClass="main-scroll">
+                    <VBox alignment="TOP_CENTER" spacing="20" styleClass="main-content">
+                        <padding><Insets bottom="28" left="60" right="60" top="24" /></padding>
+                        
+                        <!-- Big Balance Card -->
+                        <VBox spacing="12" styleClass="card, dashboard-balance-card" alignment="CENTER">
+                            <padding><Insets bottom="40" left="20" right="20" top="40" /></padding>
+                            <Label text="Current Balance" styleClass="dashboard-balance-subtitle" />
+                            <Label fx:id="dashboardBalance" text="0.0 Coins" styleClass="dashboard-balance" />
+                        </VBox>
+                        
+                        <HBox spacing="20">
+                            <!-- Send Money Form -->
+                            <VBox fx:id="sendMoneyCard" spacing="12" styleClass="card" HBox.hgrow="ALWAYS">
+                                <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+                                <HBox alignment="CENTER_LEFT" spacing="10">
+                                    <Label styleClass="section-icon" text="💸" />
+                                    <Label styleClass="card-title" text="Send Money" />
+                                </HBox>
+                                <Separator styleClass="card-divider" />
+                                <VBox spacing="10">
+                                    <TextField fx:id="sendRecipientInput" promptText="Recipient Name" styleClass="dashboard-input" />
+                                    <TextField fx:id="sendAmountInput" promptText="Amount" styleClass="dashboard-input" />
+                                    <Button onAction="#handleSendMoney" text="Send" styleClass="dashboard-btn-primary" />
+                                </VBox>
+                            </VBox>
+
+                            <!-- Request Cash Form -->
+                            <VBox spacing="12" styleClass="card" HBox.hgrow="ALWAYS">
+                                <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+                                <HBox alignment="CENTER_LEFT" spacing="10">
+                                    <Label styleClass="section-icon" text="💵" />
+                                    <Label styleClass="card-title" text="Request Real Money" />
+                                </HBox>
+                                <Separator styleClass="card-divider" />
+                                <VBox spacing="10">
+                                    <Label text="Minimum 100 coins" styleClass="dashboard-info" />
+                                    <TextField fx:id="requestRealMoneyInput" promptText="Amount" styleClass="dashboard-input" />
+                                    <Button onAction="#handleRequestRealMoney" text="Request Cash" styleClass="dashboard-btn-secondary" />
+                                </VBox>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- TASKS TAB -->
+            <Tab text="✅  Tasks">
+            <ScrollPane fx:id="tasksTab" fitToWidth="true" prefHeight="594.0" prefWidth="728.0" styleClass="main-scroll">
+                <VBox alignment="TOP_CENTER" spacing="20" styleClass="main-content">
+                    <padding><Insets bottom="28" left="60" right="60" top="24" /></padding>
+                    <VBox spacing="12" styleClass="card">
+                         <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+                         <HBox alignment="CENTER_LEFT" spacing="10">
+                             <Label styleClass="section-icon" text="✅" />
+                             <Label styleClass="card-title" text="Your Assigned Tasks" />
+                         </HBox>
+                         <Separator styleClass="card-divider" />
+                         <VBox fx:id="childTasksList" spacing="10" />
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+            </Tab>
+
+            <!-- STORE TAB -->
+            <Tab text="🏪  Store">
+            <ScrollPane fx:id="storeTab" fitToWidth="true" styleClass="main-scroll">
+                <VBox alignment="TOP_CENTER" spacing="20" styleClass="main-content">
+                    <padding><Insets bottom="28" left="60" right="60" top="24" /></padding>
+                    <VBox spacing="12" styleClass="card">
+                         <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+                         <HBox alignment="CENTER_LEFT" spacing="10">
+                             <Label styleClass="section-icon" text="🏪" />
+                             <Label styleClass="card-title" text="Store Catalog" />
+                         </HBox>
+                         <Separator styleClass="card-divider" />
+                         <FlowPane fx:id="childStoreList" alignment="TOP_LEFT" hgap="20" vgap="20" />
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+            </Tab>
+
+         <!-- LOANS TAB -->
+         <Tab text="+ Loans">
+         <ScrollPane fx:id="creditsTab" fitToWidth="true" styleClass="main-scroll">
+            <content>
+               <VBox alignment="TOP_CENTER" spacing="20" styleClass="main-content">
+                  <padding>
+                     <Insets bottom="28" left="60" right="60" top="24" />
+                  </padding>
+                  <children>
+                     <VBox spacing="12" styleClass="card">
+                        <padding>
+                           <Insets bottom="20" left="20" right="20" top="20" />
+                        </padding>
+                        <children>
+                           <HBox alignment="CENTER_LEFT" spacing="10">
+                              <children>
+                                 <Label styleClass="section-icon" text="+" />
+                                 <Label styleClass="card-title" text="Take a Loan" />
+                                 <Button fx:id="takeLoanBtn" mnemonicParsing="false" onAction="#takeLoan" style="-fx-background-color: black; -fx-text-fill: white;" text="+TAKE+">
+                                    <padding>
+                                       <Insets bottom="5.0" left="20.0" right="20.0" top="5.0" />
+                                    </padding>
+                                 </Button>
+                                 <TextField fx:id="loanAmount" />
+                              </children>
+                           </HBox>
+                           <Label fx:id="loanInfoLabel" styleClass="card-subtitle" text="No active loans." />
+                           <Separator styleClass="card-divider" />
+                           <FlowPane fx:id="childStoreList1" alignment="TOP_LEFT" hgap="20" vgap="20" />
+                        </children>
+                     </VBox>
+                  </children>
+               </VBox>
+            </content>
+         </ScrollPane>
+         </Tab>
+
+         <!-- HISTORY TAB -->
+         <Tab text="🕒  History">
+            <TabPane styleClass="main-tab-pane" tabClosingPolicy="UNAVAILABLE">
+               <Tab text="Transactions">
+                  <ScrollPane fitToWidth="true" styleClass="main-scroll">
+                     <VBox alignment="TOP_CENTER" spacing="20" styleClass="main-content">
+                        <padding>
+                           <Insets bottom="28" left="60" right="60" top="24" />
+                        </padding>
+                        <VBox spacing="12" styleClass="card">
+                           <padding>
+                              <Insets bottom="20" left="20" right="20" top="20" />
+                           </padding>
+                           <HBox alignment="CENTER_LEFT" spacing="10">
+                              <Label styleClass="section-icon" text="💸" />
+                              <Label styleClass="card-title" text="Transactions" />
+                           </HBox>
+                           <Separator styleClass="card-divider" />
+                           <VBox fx:id="transactionsHistoryContainer" prefHeight="200.0" prefWidth="100.0" />
+                        </VBox>
+                        <Button mnemonicParsing="false" onAction="#updateTransactions" text="MORE" />
+                     </VBox>
+                  </ScrollPane>
+               </Tab>
+               <Tab text="Tasks">
+                  <ScrollPane fitToWidth="true" styleClass="main-scroll">
+                     <VBox alignment="TOP_CENTER" spacing="20" styleClass="main-content">
+                        <padding>
+                           <Insets bottom="28" left="60" right="60" top="24" />
+                        </padding>
+                        <VBox spacing="12" styleClass="card">
+                           <padding>
+                              <Insets bottom="20" left="20" right="20" top="20" />
+                           </padding>
+                           <HBox alignment="CENTER_LEFT" spacing="10">
+                              <Label styleClass="section-icon" text="✅" />
+                              <Label styleClass="card-title" text="Task History" />
+                           </HBox>
+                           <Separator styleClass="card-divider" />
+                           <VBox fx:id="tasksHistoryContainer" prefHeight="200.0" prefWidth="100.0" />
+                           <!-- placeholder for tasks -->
+                        </VBox>
+                        <Button mnemonicParsing="false" onAction="#updateEverything" text="MORE" />
+                     </VBox>
+                  </ScrollPane>
+               </Tab>
+               <Tab text="Grades">
+                  <ScrollPane fitToWidth="true" styleClass="main-scroll">
+                     <VBox alignment="TOP_CENTER" spacing="20" styleClass="main-content">
+                        <padding>
+                           <Insets bottom="28" left="60" right="60" top="24" />
+                        </padding>
+                        <VBox spacing="12" styleClass="card">
+                           <padding>
+                              <Insets bottom="20" left="20" right="20" top="20" />
+                           </padding>
+                           <HBox alignment="CENTER_LEFT" spacing="10">
+                              <Label styleClass="section-icon" text="🎓" />
+                              <Label styleClass="card-title" text="Grades" />
+                           </HBox>
+                           <Separator styleClass="card-divider" />
+                           <!-- placeholder for grades -->
+                        </VBox>
+                     </VBox>
+                  </ScrollPane>
+               </Tab>
+            </TabPane>
+         </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>

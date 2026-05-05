@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane stylesheets="@../css/login.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.demo.controller.LoginController" styleClass="root-pane">
+    <VBox alignment="CENTER" spacing="20" maxWidth="400" maxHeight="500" styleClass="login-card">
+        <padding>
+            <Insets top="40" right="40" bottom="40" left="40"/>
+        </padding>
+        <Label text="Welcome Back!" styleClass="title-label"/>
+        <Label text="Please sign in to continue." styleClass="subtitle-label"/>
+        
+        <VBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="Username" styleClass="field-label"/>
+            <TextField fx:id="usernameField" promptText="Enter your username" styleClass="input-field"/>
+        </VBox>
+        
+        <VBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="Password" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" promptText="Enter your password" styleClass="input-field"/>
+        </VBox>
+        
+        <Label fx:id="errorLabel" text="" styleClass="error-label"/>
+        
+        <HBox spacing="15" alignment="CENTER">
+            <Button text="Login as Parent" onAction="#handleParentLogin" styleClass="btn-primary" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button text="Login as Child" onAction="#handleChildLogin" styleClass="btn-secondary" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        </HBox>
+    </VBox>
+</StackPane>

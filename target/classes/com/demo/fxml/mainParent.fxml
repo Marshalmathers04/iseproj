@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane styleClass="root-pane" stylesheets="@../css/mainParent.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.demo.controller.MainController">
+
+    <!-- ═══════════════════════════════════════════════
+         TOP NAV BAR
+    ════════════════════════════════════════════════ -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="0.0" prefWidth="981.0" styleClass="nav-bar">
+            <padding><Insets bottom="12" left="24" right="24" top="12" /></padding>
+
+            <!-- Brand -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Circle radius="18" styleClass="avatar-circle" />
+                <Label styleClass="nav-brand" text="Parent Dashboard" />
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <!-- Log Out Button -->
+            <HBox alignment="CENTER" spacing="28">
+                <Separator orientation="VERTICAL" styleClass="nav-separator" />
+                <Button onAction="#handleLogout" styleClass="nav-link-logout" text="🗒  Log Out" />
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- ═══════════════════════════════════════════════
+         MAIN CONTENT — TabPane
+    ════════════════════════════════════════════════ -->
+    <center>
+        <TabPane fx:id="mainTabPane" styleClass="main-tab-pane" tabClosingPolicy="UNAVAILABLE">
+
+            <!-- ── HOME TAB ── -->
+            <Tab text="🏠  Home">
+                <ScrollPane fitToWidth="true" styleClass="main-scroll">
+                    <VBox spacing="20" styleClass="main-content">
+                        <padding><Insets bottom="28" left="28" right="28" top="24" /></padding>
+
+                        <!-- ── ROW 1: Generate Codes + Gauge + Achievement ── -->
+                        <HBox spacing="20">
+
+                            <!-- Generate Reward Codes Card -->
+                            <HBox alignment="CENTER" spacing="0" styleClass="card" HBox.hgrow="ALWAYS">
+                                <VBox alignment="TOP_LEFT" spacing="14" HBox.hgrow="ALWAYS">
+                                    <padding><Insets bottom="24" left="24" right="24" top="24" /></padding>
+                                    <Label styleClass="card-title" text="Generate Reward Codes" />
+                                    <Separator styleClass="card-divider" />
+                                    <Label styleClass="card-subtitle" text="Create codes to give to your child." wrapText="true" />
+                                    <Button fx:id="generateCodesBtn" maxWidth="Infinity" styleClass="btn-primary" text="Generate Codes" />
+                                    <Label styleClass="tip-label" text="Tip: Screenshot or save the codes below!" />
+                                </VBox>
+
+                                <!-- Gauge -->
+                                <VBox alignment="CENTER" minWidth="160" spacing="6">
+                                    <padding><Insets bottom="10" left="20" right="20" top="10" /></padding>
+                             <children>
+                                <HBox fx:id="childrenScoreboard" alignment="CENTER" prefHeight="174.0" prefWidth="98.0" spacing="10.0">
+                                   <padding>
+                                      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                   </padding>
+                                </HBox>
+                             </children>
+                                </VBox>
+                            </HBox>
+
+                            <!-- Achievement Score Card -->
+                            <VBox maxWidth="280" minWidth="240" spacing="16" styleClass="card">
+                                <padding><Insets bottom="24" left="24" right="24" top="24" /></padding>
+                                <Label styleClass="card-title" text="Achievement Score" />
+                                <Separator styleClass="card-divider" />
+
+                                <!-- Tasks Completed -->
+                                <HBox alignment="CENTER_LEFT" spacing="14">
+                                    <StackPane styleClass="achievement-icon-green">
+                                        <Label styleClass="achievement-icon-text" text="✔" />
+                                    </StackPane>
+                                    <HBox alignment="CENTER_LEFT" spacing="6">
+                                        <Label styleClass="achievement-number" text="6" />
+                                        <Label styleClass="achievement-desc" text="Tasks Completed" />
+                                    </HBox>
+                                </HBox>
+
+                                <!-- Savings Goals -->
+                                <HBox alignment="CENTER_LEFT" spacing="14">
+                                    <StackPane styleClass="achievement-icon-orange">
+                                        <Label styleClass="achievement-icon-text" text="♥" />
+                                    </StackPane>
+                                    <HBox alignment="CENTER_LEFT" spacing="6">
+                                        <Label styleClass="achievement-number" text="3" />
+                                        <Label styleClass="achievement-desc" text="Savings Goals Reached" />
+                                    </HBox>
+                                </HBox>
+                            </VBox>
+
+                        </HBox>
+
+                        <!-- ── ROW 2: Reward Codes List + Weekly Activity ── -->
+                        <HBox spacing="20" VBox.vgrow="ALWAYS">
+
+                            <!-- Reward Codes Generated Card -->
+                            <VBox maxWidth="230" minWidth="200" spacing="0" styleClass="card">
+                                <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+                                <Label styleClass="card-title" text="Reward Codes Generated" />
+                                <Separator styleClass="card-divider" />
+
+                                <VBox fx:id="rewardCodesList" spacing="0" styleClass="codes-list" />
+                                <VBox.margin><Insets bottom="10" /></VBox.margin>
+                            </VBox>
+
+                            <!-- Weekly Activity Report Card -->
+                            <VBox spacing="0" styleClass="card" HBox.hgrow="ALWAYS">
+                                <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+                                <Label styleClass="card-title-center" text="Weekly Activity Report" />
+                                <Separator styleClass="card-divider" />
+
+                                <HBox spacing="20" VBox.vgrow="ALWAYS">
+
+                                    <!-- Activity List -->
+                                    <VBox spacing="0" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+                                        <padding><Insets top="10" /></padding>
+
+                                        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="activity-item">
+                                            <Circle radius="5" styleClass="activity-dot" />
+                                            <Label styleClass="activity-text" text="Studied for 30 minutes" />
+                                        </HBox>
+                                        <Separator styleClass="activity-separator" />
+
+                                        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="activity-item">
+                                            <Circle radius="5" styleClass="activity-dot" />
+                                            <Label styleClass="activity-text" text="Redeemed Code: " />
+                                            <Label styleClass="activity-link" text="KD3X7WQ" />
+                                        </HBox>
+                                        <Separator styleClass="activity-separator" />
+
+                                        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="activity-item">
+                                            <Circle radius="5" styleClass="activity-dot" />
+                                            <Label styleClass="activity-text" text="Bought: " />
+                                            <Label styleClass="activity-link" text="Virtual Game Console" />
+                                        </HBox>
+                                        <Separator styleClass="activity-separator" />
+
+                                        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="activity-item">
+                                            <Circle radius="5" styleClass="activity-dot" />
+                                            <Label styleClass="activity-text" text="Bought: Toy Robot (Virtual)" />
+                                        </HBox>
+                                        <Separator styleClass="activity-separator" />
+
+                                        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="activity-item">
+                                            <Circle radius="5" styleClass="activity-dot" />
+                                            <Label styleClass="activity-text" text="Saved 50 Coins towards " />
+                                            <Label styleClass="activity-link" text="New Bike" />
+                                            <Label styleClass="activity-text" text=" Goal" />
+                                        </HBox>
+                                    </VBox>
+
+                                    <!-- Review Purchases Panel -->
+                                    <VBox maxWidth="260" minWidth="220" spacing="12">
+                                        <padding><Insets top="10" /></padding>
+                                        <Label styleClass="review-title" text="Review Purchases:" />
+
+                                        <!-- Virtual Game Console -->
+                                        <VBox spacing="10" styleClass="purchase-card">
+                                            <HBox alignment="CENTER_LEFT" spacing="12">
+                                                <StackPane minHeight="50" minWidth="60" styleClass="purchase-img-container">
+                                                    <Label styleClass="purchase-emoji" text="🎮" />
+                                                </StackPane>
+                                                <Label styleClass="purchase-name" text="Virtual Game Console" wrapText="true" />
+                                            </HBox>
+                                            <Button maxWidth="Infinity" styleClass="btn-consider" text="Consider Real Reward" />
+                                        </VBox>
+
+                                        <!-- Toy Robot -->
+                                        <VBox spacing="10" styleClass="purchase-card">
+                                            <HBox alignment="CENTER_LEFT" spacing="12">
+                                                <StackPane minHeight="50" minWidth="60" styleClass="purchase-img-container">
+                                                    <Label styleClass="purchase-emoji" text="🤖" />
+                                                </StackPane>
+                                                <Label styleClass="purchase-name" text="Toy Robot" wrapText="true" />
+                                            </HBox>
+                                            <Button maxWidth="Infinity" styleClass="btn-consider" text="Consider Real Reward" />
+                                        </VBox>
+
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- ── STARTER PACKS TAB ── -->
+            <Tab text="📦  Starter packs">
+                <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tab-pane">
+                    <!-- Starter Store -->
+                    <Tab text="🛍️ Starter Store">
+                        <ScrollPane fitToWidth="true" styleClass="main-scroll">
+                            <VBox spacing="20" styleClass="main-content">
+                                <padding><Insets bottom="28" left="28" right="28" top="24" /></padding>
+                                <Label styleClass="card-title" text="Premium Recommended Products" />
+                                <Label text="Add these curated starter items to your child's store catalog." style="-fx-text-fill: #6b7a8d;" />
+                                <FlowPane fx:id="starterStoreList" alignment="TOP_LEFT" hgap="20" vgap="20" />
+                            </VBox>
+                        </ScrollPane>
+                    </Tab>
+                    
+                    <!-- Starter Tasks -->
+                    <Tab text="✅ Starter Tasks">
+                        <ScrollPane fitToWidth="true" styleClass="main-scroll">
+                            <VBox spacing="20" styleClass="main-content">
+                                <padding><Insets bottom="28" left="28" right="28" top="24" /></padding>
+                                <Label styleClass="card-title" text="Essential Starter Tasks" />
+                                <Label text="Assign these recommended chores to get your kids started." style="-fx-text-fill: #6b7a8d;" />
+                                <FlowPane fx:id="starterTasksList" alignment="TOP_LEFT" hgap="20" vgap="20" />
+                            </VBox>
+                        </ScrollPane>
+                    </Tab>
+                </TabPane>
+            </Tab>
+
+            <!-- ── TASKS TAB ── -->
+            <Tab text="✅  Tasks">
+                <ScrollPane fitToWidth="true" styleClass="main-scroll">
+                    <VBox spacing="20" styleClass="main-content">
+                        <padding><Insets bottom="28" left="28" right="28" top="24" /></padding>
+                        
+                        <HBox spacing="20">
+                            <!-- Left: Assign Task Form -->
+                            <VBox maxHeight="-Infinity" maxWidth="350" minWidth="300" spacing="16" styleClass="card" HBox.hgrow="NEVER">
+                                <padding><Insets bottom="24" left="24" right="24" top="24" /></padding>
+                                <Label styleClass="card-title" text="Assign New Task" />
+                                <Separator styleClass="card-divider" />
+                                
+                                <VBox spacing="8">
+                                    <Label style="-fx-text-fill: #2c3e55; -fx-font-weight: bold;" text="Select Child:" />
+                                    <ComboBox fx:id="taskChildSelector" maxWidth="Infinity" promptText="Choose a child" style="-fx-background-color: #f0f3f7; -fx-padding: 5; -fx-background-radius: 6; -fx-border-color: #dde3eb; -fx-border-radius: 6;" />
+                                </VBox>
+                                
+                                <VBox spacing="8">
+                                    <Label style="-fx-text-fill: #2c3e55; -fx-font-weight: bold;" text="Task Name:" />
+                                    <TextField fx:id="taskNameField" promptText="e.g. Clean Room" style="-fx-background-color: #f0f3f7; -fx-padding: 10; -fx-background-radius: 6; -fx-border-color: #dde3eb; -fx-border-radius: 6;" />
+                                </VBox>
+
+                                <VBox spacing="8">
+                                    <Label style="-fx-text-fill: #2c3e55; -fx-font-weight: bold;" text="Coin Reward:" />
+                                    <TextField fx:id="taskRewardField" promptText="e.g. 10" style="-fx-background-color: #f0f3f7; -fx-padding: 10; -fx-background-radius: 6; -fx-border-color: #dde3eb; -fx-border-radius: 6;" />
+                                </VBox>
+                                
+                                <VBox spacing="8">
+                                    <Label style="-fx-text-fill: #2c3e55; -fx-font-weight: bold;" text="Till Date:" />
+                                    <DatePicker fx:id="taskDueDateField" maxWidth="Infinity" promptText="Select a date" style="-fx-background-color: #f0f3f7; -fx-padding: 5; -fx-background-radius: 6; -fx-border-color: #dde3eb; -fx-border-radius: 6;" />
+                                </VBox>
+
+                                <VBox spacing="8">
+                                    <Label style="-fx-text-fill: #2c3e55; -fx-font-weight: bold;" text="Frequency:" />
+                                    <ComboBox fx:id="taskFrequencySelector" maxWidth="Infinity" promptText="e.g. Everyday" style="-fx-background-color: #f0f3f7; -fx-padding: 5; -fx-background-radius: 6; -fx-border-color: #dde3eb; -fx-border-radius: 6;" />
+                                </VBox>
+                                
+                                <Region minHeight="10" VBox.vgrow="ALWAYS" />
+                                
+                                <Button maxWidth="Infinity" onAction="#addTask" styleClass="btn-primary" text="+ Assign Task" />
+
+                                <Label fx:id="taskMessageLabel" style="-fx-text-fill: green; -fx-font-size: 12;" visible="false" wrapText="true" />
+                            </VBox>
+
+                            <!-- Right: Tasks Info -->
+                            <VBox spacing="16" styleClass="card" HBox.hgrow="ALWAYS">
+                                <padding><Insets bottom="24" left="24" right="24" top="24" /></padding>
+                                <Label styleClass="card-title" text="Task Management" />
+                                <Separator styleClass="card-divider" />
+                                
+                                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;" VBox.vgrow="ALWAYS">
+                                    <VBox fx:id="tasksDisplayBox" spacing="10">
+                                        <Label style="-fx-text-fill: #6b7a8d; -fx-font-size: 14;" text="Select a child on the left to view their tasks." wrapText="true" />
+                                    </VBox>
+                                </ScrollPane>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- ── STORE TAB ── -->
+            <Tab text="🛍  Store">
+                <ScrollPane fitToWidth="true" styleClass="main-scroll">
+                    <VBox spacing="20" styleClass="main-content">
+                        <padding><Insets bottom="28" left="28" right="28" top="24" /></padding>
+                        
+                        <HBox spacing="20">
+                            <!-- Left: Manage Store -->
+                            <VBox maxHeight="-Infinity" maxWidth="350" minWidth="300" spacing="16" styleClass="card" HBox.hgrow="NEVER">
+                                <padding><Insets bottom="24" left="24" right="24" top="24" /></padding>
+                                <Label styleClass="card-title" text="Add New Product" />
+                                <Separator styleClass="card-divider" />
+                                
+                                <VBox spacing="8">
+                                    <Label style="-fx-text-fill: #2c3e55; -fx-font-weight: bold;" text="Product Name:" />
+                                    <TextField fx:id="storeNameField" promptText="e.g. Action Figure" style="-fx-background-color: #f0f3f7; -fx-padding: 10; -fx-background-radius: 6; -fx-border-color: #dde3eb; -fx-border-radius: 6;" />
+                                </VBox>
+
+                                <VBox spacing="8">
+                                    <Label style="-fx-text-fill: #2c3e55; -fx-font-weight: bold;" text="Price (Coins):" />
+                                    <TextField fx:id="storePriceField" promptText="e.g. 500" style="-fx-background-color: #f0f3f7; -fx-padding: 10; -fx-background-radius: 6; -fx-border-color: #dde3eb; -fx-border-radius: 6;" />
+                                </VBox>
+                                
+                                <VBox spacing="8">
+                                    <Label style="-fx-text-fill: #2c3e55; -fx-font-weight: bold;" text="Product Image:" />
+                                    <HBox alignment="CENTER_LEFT" spacing="10">
+                                        <Button onAction="#browseImage" style="-fx-background-color: #e2e8f0; -fx-text-fill: #2c3e55; -fx-background-radius: 6;" text="Browse..." />
+                                        <Label fx:id="storeImageLabel" style="-fx-text-fill: #6b7a8d;" text="No file selected" />
+                                    </HBox>
+                                </VBox>
+                                
+                                <Region minHeight="10" VBox.vgrow="ALWAYS" />
+                                
+                                <Button maxWidth="Infinity" onAction="#addProduct" styleClass="btn-primary" text="+ Add Product" />
+                                <Label fx:id="storeMessageLabel" style="-fx-text-fill: green; -fx-font-size: 12;" visible="false" wrapText="true" />
+                            </VBox>
+
+                            <!-- Right: Store Inventory -->
+                            <VBox spacing="16" styleClass="card" HBox.hgrow="ALWAYS">
+                                <padding><Insets bottom="24" left="24" right="24" top="24" /></padding>
+                                <Label styleClass="card-title" text="Store Catalog" />
+                                <Separator styleClass="card-divider" />
+                                
+                                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;" VBox.vgrow="ALWAYS">
+                                    <VBox fx:id="storeInventoryBox" spacing="10">
+                                        <Label style="-fx-text-fill: #6b7a8d; -fx-font-size: 14;" text="Your store catalog is empty." wrapText="true" />
+                                    </VBox>
+                                </ScrollPane>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- ── REPORTS TAB ── -->
+            <Tab text="📋  Reports">
+                <StackPane styleClass="empty-tab-pane">
+                    <Label styleClass="empty-tab-label" text="Reports coming soon..." />
+                </StackPane>
+            </Tab>
+
+            <!-- ── SETTINGS TAB ── -->
+            <Tab text="⚙  Settings">
+                <StackPane styleClass="empty-tab-pane">
+                    <Label styleClass="empty-tab-label" text="Settings coming soon..." />
+                </StackPane>
+            </Tab>
+         <!-- ── + CHILDREN TAB ── -->
+         <Tab text="  + Children">
+                <ScrollPane fitToWidth="true" styleClass="main-scroll">
+                    <VBox spacing="20" styleClass="main-content">
+                        <padding><Insets bottom="28" left="28" right="28" top="24" /></padding>
+                        
+                        <HBox spacing="20">
+                            <!-- Left: Add Child Form -->
+                            <VBox maxHeight="-Infinity" maxWidth="350" minWidth="300" spacing="16" styleClass="card" HBox.hgrow="NEVER">
+                                <padding><Insets bottom="24" left="24" right="24" top="24" /></padding>
+                                <Label styleClass="card-title" text="Add New Child" />
+                                <Separator styleClass="card-divider" />
+                                
+                                <VBox spacing="8">
+                                    <Label style="-fx-text-fill: #2c3e55; -fx-font-weight: bold;" text="Name:" />
+                                    <TextField fx:id="childName" promptText="Enter child's name" style="-fx-background-color: #f0f3f7; -fx-padding: 10; -fx-background-radius: 6; -fx-border-color: #dde3eb; -fx-border-radius: 6;" />
+                                </VBox>
+                                
+                                <VBox spacing="8">
+                                    <Label style="-fx-text-fill: #2c3e55; -fx-font-weight: bold;" text="Password:" />
+                                    <PasswordField fx:id="childPassword" promptText="Enter a safe password" style="-fx-background-color: #f0f3f7; -fx-padding: 10; -fx-background-radius: 6; -fx-border-color: #dde3eb; -fx-border-radius: 6;" />
+                                </VBox>
+                                
+                                <Region minHeight="10" VBox.vgrow="ALWAYS" />
+                                
+                                <Button maxWidth="Infinity" onAction="#addChild" styleClass="btn-primary" text="+ Add Child" />
+                            </VBox>
+
+                            <!-- Right: Children List -->
+                            <VBox spacing="16" styleClass="card" HBox.hgrow="ALWAYS">
+                                <padding><Insets bottom="24" left="24" right="24" top="24" /></padding>
+                                <Label styleClass="card-title" text="Registered Children" />
+                                <Separator styleClass="card-divider" />
+                                
+                                <ScrollPane fitToWidth="true" minHeight="200" styleClass="main-scroll" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                                    <VBox fx:id="childrenContainer" spacing="10">
+                                        <!-- Children dynamically added here by controller -->
+                                    </VBox>
+                                </ScrollPane>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+         </Tab>
+         <Tab text="  + Credits">
+            <content>
+               <ScrollPane fitToWidth="true" styleClass="main-scroll">
+                  <content>
+                     <VBox spacing="20" styleClass="main-content">
+                        <padding>
+                           <Insets bottom="28" left="28" right="28" top="24" />
+                        </padding>
+                        <children>
+                           <HBox spacing="20">
+                              <children>
+                                 <VBox spacing="16" styleClass="card" HBox.hgrow="ALWAYS">
+                                    <padding>
+                                       <Insets bottom="24" left="24" right="24" top="24" />
+                                    </padding>
+                                    <children>
+                                       <Label styleClass="card-title" text="Loans list" />
+                                       <Separator styleClass="card-divider" />
+                                       <ScrollPane fitToWidth="true" minHeight="200" styleClass="main-scroll" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                                          <content>
+                                             <VBox fx:id="creditsContainer" spacing="10" />
+                                          </content>
+                                       </ScrollPane>
+                                    </children>
+                                 </VBox>
+                              </children>
+                           </HBox>
+                        </children>
+                     </VBox>
+                  </content>
+               </ScrollPane>
+            </content>
+         </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>

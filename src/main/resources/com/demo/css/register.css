@@ -1,0 +1,79 @@
+.root {
+    -fx-background-color: linear-gradient(to bottom right, #0f172a, #1e293b);
+    -fx-font-family: "Segoe UI";
+}
+
+/* Main card (your VBox) */
+.vbox {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-background-radius: 16;
+    -fx-padding: 25;
+    -fx-spacing: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 20, 0.3, 0, 6);
+}
+
+/* Title */
+.label {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* Inputs */
+.text-field, .password-field {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: rgba(255,255,255,0.5);
+    -fx-background-radius: 10;
+    -fx-padding: 10;
+    -fx-border-color: transparent;
+}
+
+/* Focus effect */
+.text-field:focused, .password-field:focused {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+    -fx-border-color: #38bdf8;
+    -fx-border-radius: 10;
+}
+
+/* Main action button */
+.button {
+    -fx-background-color: #38bdf8;
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 10 18;
+}
+
+/* Hover */
+.button:hover {
+    -fx-background-color: #0ea5e9;
+}
+
+/* Pressed */
+.button:pressed {
+    -fx-background-color: #0284c7;
+}
+
+/* Top-right Parent button override */
+.button {
+    -fx-cursor: hand;
+}
+
+/* Optional: make small top button look different */
+.button:focused {
+    -fx-effect: dropshadow(gaussian, rgba(56,189,248,0.5), 10, 0.3, 0, 0);
+}
+.top-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cbd5e1;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 5 10;
+}
+
+.top-button:hover {
+    -fx-background-color: rgba(255,255,255,0.08);
+    -fx-text-fill: white;
+}
